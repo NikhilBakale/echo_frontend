@@ -385,9 +385,10 @@ const StandaloneBatFolderDetailPage: React.FC = () => {
       
       // forcePredict=true → dedicated repredict endpoint (deletes old spec + regenerates)
       // forcePredict=false → predict endpoint (reuses existing spec if already in Drive)
+      const apiBase = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
       const predictApiUrl = forcePredict
-        ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/standalone/audio/repredict`
-        : `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/standalone/audio/predict`;
+        ? `${apiBase}/api/standalone/audio/repredict`
+        : `${apiBase}/api/standalone/audio/predict`;
       const response = await fetch(predictApiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

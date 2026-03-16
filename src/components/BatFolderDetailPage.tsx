@@ -393,9 +393,10 @@ const BatFolderDetailPage: React.FC = () => {
       
       // forcePredict=true → dedicated repredict endpoint (deletes old spec + regenerates)
       // forcePredict=false → predict endpoint (reuses existing spec if already in Drive)
+      const apiBase = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
       const predictApiUrl = forcePredict
-        ? `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/audio/repredict`
-        : `${import.meta.env.VITE_API_URL || 'http://localhost:5000'}/api/audio/predict`;
+        ? `${apiBase}/api/audio/repredict`
+        : `${apiBase}/api/audio/predict`;
       const response = await fetch(predictApiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
